@@ -11,10 +11,12 @@ import {
   TestSchema,
 } from 'src/tests/schemas/tests.schema';
 import { MongooseModule } from '@nestjs/mongoose';
+import { UsersModule } from 'src/users/users.module';
+import { PdfProcessor } from './utils/pdf-processor';
 
 @Module({
   controllers: [UploadController],
-  providers: [UploadService],
+  providers: [UploadService, PdfProcessor],
 
   imports: [
     MongooseModule.forFeature([
@@ -23,6 +25,7 @@ import { MongooseModule } from '@nestjs/mongoose';
       { name: Question.name, schema: QuestionSchema },
     ]),
     TestModule,
+    UsersModule
   ],
 })
 export class UploadsModule {}

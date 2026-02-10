@@ -86,7 +86,7 @@ export default function DashboardPage() {
 
         // Check if any tests are still processing
         const anyProcessing = (testsData.tests || []).some(
-          (test: MockTest) => test.status === "processing"
+          (test: MockTest) => test.status === "processing",
         );
 
         // If there are processing tests and polling is not active, start it
@@ -108,7 +108,7 @@ export default function DashboardPage() {
         const totalQuestions =
           testsData.tests?.reduce(
             (sum: number, test: MockTest) => sum + test.questions,
-            0
+            0,
           ) || 0;
         const testsTaken =
           testsData.tests?.filter((test: MockTest) => test.lastTaken).length ||
@@ -116,7 +116,7 @@ export default function DashboardPage() {
         const averageScore =
           testsData.tests?.reduce(
             (sum: number, test: MockTest) => sum + (test.score || 0),
-            0
+            0,
           ) / Math.max(testsTaken, 1) || 0;
 
         setStats({
@@ -148,7 +148,7 @@ export default function DashboardPage() {
 
   const handleUploadSuccess = (result: any) => {
     setUploadSuccess(
-      "PDF uploaded successfully! Your mock test is being generated."
+      "PDF uploaded successfully! Your mock test is being generated.",
     );
     setError("");
     // Add the new test to the list
@@ -204,7 +204,7 @@ export default function DashboardPage() {
   const handleDownloadTest = async (testId: string) => {
     try {
       const response = await makeAuthenticatedRequest(
-        `/tests/${testId}/download`
+        `/tests/${testId}/download`,
       );
       if (response?.ok) {
         const blob = await response.blob();
@@ -225,7 +225,9 @@ export default function DashboardPage() {
     return mockTests.filter(
       (test) =>
         test?.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        test?.originalFileName?.toLowerCase().includes(searchTerm.toLowerCase())
+        test?.originalFileName
+          ?.toLowerCase()
+          .includes(searchTerm.toLowerCase()),
     );
   }, [mockTests, searchTerm]);
 
@@ -417,8 +419,8 @@ export default function DashboardPage() {
                                 test.status === "completed"
                                   ? "default"
                                   : test.status === "processing"
-                                  ? "secondary"
-                                  : "destructive"
+                                    ? "secondary"
+                                    : "destructive"
                               }
                             >
                               {test.status}
