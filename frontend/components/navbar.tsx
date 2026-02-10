@@ -23,7 +23,7 @@ export function Navbar() {
   };
 
   return (
-    <nav className="bg-white shadow-sm border-b">
+    <nav className="bg-slate-300 shadow-sm border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
@@ -35,7 +35,7 @@ export function Navbar() {
             </Link>
           </div>
 
-          <div className="hidden md:flex items-center ">
+          <div className="hidden md:flex items-center">
             <Link
               href="/"
               className="text-gray-700 p-2 rounded-lg hover:bg-zinc-50 px-4 hover:text-blue-600 transition-colors"
@@ -67,7 +67,7 @@ export function Navbar() {
                       <span className="capitalize">{user?.username}</span>
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end"  className="bg-zinc-50">
+                  <DropdownMenuContent align="end" className="bg-zinc-200">
                     <DropdownMenuItem className="hover:bg-zinc-50 bg- px-4 hover:text-blue-600 ">
                       <User className="h-4 w-4 mr-2" />
                       Profile
@@ -145,7 +145,10 @@ export function Navbar() {
               ) : (
                 <div className="space-y-2 pt-2">
                   <Link href="/signin" onClick={() => setIsOpen(false)}>
-                    <Button variant="ghost" className="w-full cursor-pointer justify-start">
+                    <Button
+                      variant="ghost"
+                      className="w-full cursor-pointer justify-start"
+                    >
                       Sign In
                     </Button>
                   </Link>

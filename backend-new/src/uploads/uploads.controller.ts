@@ -8,10 +8,8 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
-import { extname } from 'path';
 import { ApiBearerAuth, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import { AuthGuard } from 'src/auth/guards/jwt-guard';
-import { Request } from 'express';
 import { Req } from '@nestjs/common';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -20,7 +18,7 @@ import { UploadService } from './uploads.service';
 @ApiTags('Mock Tests')
 @ApiBearerAuth()
 @UseGuards(AuthGuard)
-@Controller('upload')
+@Controller('api/upload')
 export class UploadController {
   constructor(private readonly mockTestService: UploadService) {}
 

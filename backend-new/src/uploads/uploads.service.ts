@@ -1,14 +1,15 @@
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import { processPDF } from './utils/pdf-processor';
 import { MockTest, MockTestDocument } from 'src/tests/schemas/tests.schema';
+import { PdfProcessor } from './utils/pdf-processor';
 
 @Injectable()
 export class UploadService {
   constructor(
     @InjectModel(MockTest.name)
     private readonly mockTestModel: Model<MockTestDocument>,
+    private readonly pdfProcessor: PdfProcessor, // ✅ injected
   ) {}
 
   async handlePdfUpload({
@@ -30,8 +31,9 @@ export class UploadService {
         questions: [],
       });
 
-      // 🔥 Background processing (DO NOT await)
-      processPDF(newMockTest._id, filePath)
+      // 🔥 Background processing (NO await, but correct call)
+      this.pdfProcessor
+        .processPDF(newMockTest._id, filePath)
         .then(() =>
           console.log(
             `Background PDF processing started for test ${newMockTest._id}`,

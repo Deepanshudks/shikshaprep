@@ -25,6 +25,6 @@ import {
     AuthModule,
     UsersModule,
   ],
-  exports: [TestService, TestController],
+  exports: [TestService],
 })
 export class TestModule {}
